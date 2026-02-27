@@ -60,12 +60,12 @@ playwright-report/
 test-results/
 
 # ── Generated / large binary assets ──────────────────────────────────────────
-# The frames.bin bundle is regenerated via: node scripts/pack-frames.mjs
-public/frames.bin
+# frames.bin is the packed hero animation bundle (committed so Netlify can deploy it).
+# Regenerate locally with: node scripts/pack-frames.mjs
+# public/frames.bin   <-- intentionally NOT ignored so it ships to Netlify
 
-# Keep the individual source frames in the repo so others can re-pack them.
-# If the frames directory is too large, uncomment the line below instead:
-# public/frames/
+# Individual source WebP frames — large; exclude from git (re-pack from frames.bin if needed)
+public/frames/
 
 # ── Cache ─────────────────────────────────────────────────────────────────────
 .cache/

@@ -1,0 +1,50 @@
+# netlify.toml — IEEE Student Chapter
+
+# ── Build ──────────────────────────────────────────────────────────────────────
+[build]
+  command   = "pnpm build"
+  publish   = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# ── SPA fallback — already handled by public/_redirects but belt-and-braces ──
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# ── Cache headers ─────────────────────────────────────────────────────────────
+
+# frames.bin — large binary; content-hash the filename if you want immutable,
+# but since the file name is fixed we use a moderate max-age and stale-while-revalidate.
+[[headers]]
+  for = "/frames.bin"
+  [headers.values]
+    Cache-Control       = "public, max-age=86400, stale-while-revalidate=604800"
+    Content-Type        = "application/octet-stream"
+    X-Content-Type-Options = "nosniff"
+
+# Hashed JS/CSS assets — immutable (Vite appends content hash)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Favicons
+[[headers]]
+  for = "/src/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# HTML — always revalidate
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# robots.txt
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
