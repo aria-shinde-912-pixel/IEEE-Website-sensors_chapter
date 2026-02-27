@@ -1,0 +1,348 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ─── IEEE Brand Fonts ─────────────────────────────────────────────────────────
+ * Primary: Open Sans (digital applications, min 15px, line-height 1.5)
+ * Display: Lexend (headings, used via font-display utility)
+ * Fallback: Calibri, system fonts
+ * Per IEEE Brand Identity Guidelines
+ */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ─── IEEE Typography ──────────────────────────────────────────────────────── */
+  font-family: 'Open Sans', Calibri, system-ui, -apple-system, sans-serif;
+  line-height: 1.5;         /* IEEE requirement: 1.5× font size */
+  font-weight: 400;
+  font-size: 15px;          /* IEEE minimum recommended digital font size */
+
+  color-scheme: light dark;
+
+  /* Base text color: IEEE Navy on light backgrounds */
+  color: #002855;
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* ─── IEEE Brand Colors (CSS Custom Properties) ─────────────────────────────
+   * Source: IEEE Brand Identity Guidelines — Brand Basics: Color
+   * Hexadecimal values for web usage
+   */
+
+  /* Primary */
+  --ieee-blue: #00629B;           /* PMS 3015 C — primary brand color */
+
+  /* Bright Palette */
+  --ieee-orange: #FFA300;         /* PMS 137 C */
+  --ieee-yellow: #FFD100;         /* PMS 109 C */
+  --ieee-green: #78BE20;          /* PMS 368 C */
+  --ieee-green-dark: #00843D;     /* PMS 348 C */
+  --ieee-red: #BA0C2F;            /* PMS 200 C */
+  --ieee-purple: #981D97;         /* PMS 254 C */
+  --ieee-teal: #009CA6;           /* PMS 320 C */
+  --ieee-cyan: #00B5E2;           /* Process Cyan C */
+  --ieee-white: #FFFFFF;
+
+  /* Dark Palette */
+  --ieee-orange-dark: #E87722;    /* PMS 158 C */
+  --ieee-yellow-dark: #FFC72C;    /* PMS 123 C */
+  --ieee-olive: #658D1B;          /* PMS 370 C */
+  --ieee-forest: #006341;         /* PMS 3425 C */
+  --ieee-burgundy: #861F41;       /* PMS 208 C */
+  --ieee-purple-dark: #772583;    /* PMS 2612 C */
+  --ieee-teal-dark: #007377;      /* PMS 322 C */
+  --ieee-navy: #002855;           /* PMS 295 — IEEE Dark Navy */
+  --ieee-gray: #75787B;           /* Cool Gray 9 C */
+  --ieee-black: #000000;
+
+  /* Semantic / UI Colors */
+  --ieee-light: #F8FAFC;
+  --ieee-light-alt: #F1F5F9;
+  --ieee-border: #E2E8F0;
+
+  /* ─── Approved Tints of IEEE Blue (100%, 80%, 60%, 40%, 20%) ────────────────
+   * Per guidelines: only specified tints are approved for use
+   */
+  --ieee-blue-100: #00629B;       /* 100% */
+  --ieee-blue-80: #338AAF;        /* 80%  */
+  --ieee-blue-60: #6699B8;        /* 60%  */
+  --ieee-blue-40: #99B3C7;        /* 40%  */
+  --ieee-blue-20: #CCE3EF;        /* 20%  */
+
+  /* ─── shadcn/ui Design Tokens ──────────────────────────────────────────────── */
+  --radius: 0.625rem;
+
+  /* Light mode tokens — navy text on white backgrounds */
+  --background: #ffffff;
+  --foreground: #002855;          /* IEEE Navy */
+  --card: #ffffff;
+  --card-foreground: #002855;
+  --popover: #ffffff;
+  --popover-foreground: #002855;
+  --primary: #00629B;             /* IEEE Blue */
+  --primary-foreground: #ffffff;
+  --secondary: #F8FAFC;
+  --secondary-foreground: #002855;
+  --muted: #F1F5F9;
+  --muted-foreground: #75787B;    /* IEEE Gray */
+  --accent: #009CA6;              /* IEEE Teal */
+  --accent-foreground: #ffffff;
+  --destructive: #BA0C2F;         /* IEEE Red */
+  --destructive-foreground: #ffffff;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #00629B;                /* IEEE Blue */
+
+  /* Charts using IEEE palette */
+  --chart-1: #00629B;
+  --chart-2: #009CA6;
+  --chart-3: #78BE20;
+  --chart-4: #FFA300;
+  --chart-5: #981D97;
+
+  /* Sidebar — navy background with white text */
+  --sidebar: #002855;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00629B;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #009CA6;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #00629B;
+}
+
+/* ─── Link Styles ────────────────────────────────────────────────────────────
+ * Per IEEE Navigation & Linking guidelines:
+ * - Primary link color: blue (#0063D7 recommended, using IEEE Blue #00629B)
+ * - Visited link color: purple (#800080)
+ * - Underline on hover only
+ * - Never use "click here" as link text
+ */
+a {
+  font-size: medium; /*Changed*/
+  font-weight: 500;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--ieee-blue);
+  text-decoration: underline;
+}
+
+
+/* ─── Heading Defaults ───────────────────────────────────────────────────────
+ * Do NOT set a fixed color on headings globally — headings appear on both
+ * light (navy text) and dark (white text) backgrounds throughout the site.
+ * Color is handled by Tailwind utilities (text-ieee-navy, text-white) per section.
+ * Per IEEE guidelines: font size h1 min effective size, Lexend for display headings.
+ */
+h1, h2, h3, h4, h5, h6 {
+  /* Inherit color from parent context — dark sections provide white,
+     light sections provide navy via Tailwind utility classes */
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 3.2em;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* ─── Dark Mode ──────────────────────────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+
+  /* Dark mode: white/light text on navy backgrounds */
+  --background: #002855;          /* IEEE Navy */
+  --foreground: #ffffff;
+  --card: #003366;
+  --card-foreground: #ffffff;
+  --popover: #003366;
+  --popover-foreground: #ffffff;
+  --primary: #00B5E2;             /* IEEE Cyan — better contrast on dark */
+  --primary-foreground: #002855;
+  --secondary: #003d73;
+  --secondary-foreground: #ffffff;
+  --muted: #003d73;
+  --muted-foreground: #99B3C7;    /* IEEE Blue 40% tint */
+  --accent: #009CA6;              /* IEEE Teal */
+  --accent-foreground: #ffffff;
+  --destructive: #BA0C2F;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #00B5E2;
+  --chart-1: #00B5E2;
+  --chart-2: #009CA6;
+  --chart-3: #78BE20;
+  --chart-4: #FFA300;
+  --chart-5: #981D97;
+  --sidebar: #001a3d;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00B5E2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #003366;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #00B5E2;
+}
+
+/* ─── Tailwind v4 Theme Configuration ────────────────────────────────────────── */
+@theme inline {
+  /* ─── Border Radius Tokens ─────────────────────────────────────────────────── */
+  --radius-sm:   calc(var(--radius) - 4px);
+  --radius-md:   calc(var(--radius) - 2px);
+  --radius-lg:   var(--radius);
+  --radius-xl:   calc(var(--radius) + 4px);
+  --radius-2xl:  calc(var(--radius) + 8px);
+  --radius-3xl:  calc(var(--radius) + 12px);
+  --radius-4xl:  calc(var(--radius) + 16px);
+
+  /* ─── IEEE Brand Colors ──────────────────────────────────────────────────────
+   * Full palette from IEEE Brand Identity Guidelines — all hex values
+   */
+
+  /* Primary */
+  --color-ieee-blue:         var(--ieee-blue);
+
+  /* Bright Palette */
+  --color-ieee-orange:       var(--ieee-orange);
+  --color-ieee-yellow:       var(--ieee-yellow);
+  --color-ieee-green:        var(--ieee-green);
+  --color-ieee-green-dark:   var(--ieee-green-dark);
+  --color-ieee-red:          var(--ieee-red);
+  --color-ieee-purple:       var(--ieee-purple);
+  --color-ieee-teal:         var(--ieee-teal);
+  --color-ieee-cyan:         var(--ieee-cyan);
+  --color-ieee-white:        var(--ieee-white);
+
+  /* Dark Palette */
+  --color-ieee-orange-dark:  var(--ieee-orange-dark);
+  --color-ieee-yellow-dark:  var(--ieee-yellow-dark);
+  --color-ieee-olive:        var(--ieee-olive);
+  --color-ieee-forest:       var(--ieee-forest);
+  --color-ieee-burgundy:     var(--ieee-burgundy);
+  --color-ieee-purple-dark:  var(--ieee-purple-dark);
+  --color-ieee-teal-dark:    var(--ieee-teal-dark);
+  --color-ieee-navy:         var(--ieee-navy);
+  --color-ieee-gray:         var(--ieee-gray);
+  --color-ieee-black:        var(--ieee-black);
+
+  /* Semantic / UI */
+  --color-ieee-light:        var(--ieee-light);
+  --color-ieee-light-alt:    var(--ieee-light-alt);
+  --color-ieee-border:       var(--ieee-border);
+
+  /* IEEE Blue Tints (only approved tints per brand guidelines) */
+  --color-ieee-blue-100:     var(--ieee-blue-100);
+  --color-ieee-blue-80:      var(--ieee-blue-80);
+  --color-ieee-blue-60:      var(--ieee-blue-60);
+  --color-ieee-blue-40:      var(--ieee-blue-40);
+  --color-ieee-blue-20:      var(--ieee-blue-20);
+
+  /* ─── shadcn/ui Token Mappings ─────────────────────────────────────────────── */
+  --color-background:              var(--background);
+  --color-foreground:              var(--foreground);
+  --color-card:                    var(--card);
+  --color-card-foreground:         var(--card-foreground);
+  --color-popover:                 var(--popover);
+  --color-popover-foreground:      var(--popover-foreground);
+  --color-primary:                 var(--primary);
+  --color-primary-foreground:      var(--primary-foreground);
+  --color-secondary:               var(--secondary);
+  --color-secondary-foreground:    var(--secondary-foreground);
+  --color-muted:                   var(--muted);
+  --color-muted-foreground:        var(--muted-foreground);
+  --color-accent:                  var(--accent);
+  --color-accent-foreground:       var(--accent-foreground);
+  --color-destructive:             var(--destructive);
+  --color-destructive-foreground:  var(--destructive-foreground);
+  --color-border:                  var(--border);
+  --color-input:                   var(--input);
+  --color-ring:                    var(--ring);
+  --color-chart-1:                 var(--chart-1);
+  --color-chart-2:                 var(--chart-2);
+  --color-chart-3:                 var(--chart-3);
+  --color-chart-4:                 var(--chart-4);
+  --color-chart-5:                 var(--chart-5);
+  --color-sidebar:                 var(--sidebar);
+  --color-sidebar-foreground:      var(--sidebar-foreground);
+  --color-sidebar-primary:         var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:          var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border:          var(--sidebar-border);
+  --color-sidebar-ring:            var(--sidebar-ring);
+
+  /* ─── Typography Tokens ────────────────────────────────────────────────────
+   * font-sans  → Open Sans  (body text, per IEEE digital guidelines)
+   * font-display → Lexend   (headings/display text, used in home.tsx)
+   * font-mono  → system monospace
+   */
+  --font-sans:    'Open Sans', Calibri, system-ui, -apple-system, sans-serif;
+  --font-display: 'Lexend', 'Open Sans', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* ─── Base Layer ─────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* IEEE-compliant focus states (WCAG 2.0 Level A) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2;
+    outline-color: var(--ieee-blue);
+  }
+}
+
+/* ─── IEEE Utility Classes ───────────────────────────────────────────────────── */
+@layer utilities {
+  /* Text selection with IEEE Blue (per brand guidelines) */
+  ::selection {
+    background-color: var(--ieee-blue);
+    color: #ffffff;
+  }
+
+  /* ─── IEEE Wedge design element ──────────────────────────────────────────────
+   * Based on the graphic style of the IEEE diamond/kite symbol
+   * Per: IEEE Brand Identity Guidelines — Design System: The Wedge
+   */
+  .ieee-wedge {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+  }
+
+  .ieee-wedge-top {
+    clip-path: polygon(50% 0, 100% 15%, 100% 100%, 0 100%, 0 15%);
+  }
+
+  /* ─── IEEE Gradient utilities ────────────────────────────────────────────────
+   * Using only approved IEEE palette colors
+   */
+  .ieee-gradient-primary {
+    background: linear-gradient(135deg, var(--ieee-blue) 0%, var(--ieee-navy) 100%);
+  }
+
+  .ieee-gradient-accent {
+    background: linear-gradient(135deg, var(--ieee-teal) 0%, var(--ieee-blue) 100%);
+  }
+
+  .ieee-gradient-warm {
+    background: linear-gradient(135deg, var(--ieee-orange) 0%, var(--ieee-yellow) 100%);
+  }
+}

@@ -1,0 +1,83 @@
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+
+# ── Build output ──────────────────────────────────────────────────────────────
+# dist/
+dist-ssr/
+build/
+
+# ── Vite ──────────────────────────────────────────────────────────────────────
+*.local
+vite.config.*.timestamp-*
+
+# ── Environment variables  ────────────────────────────────────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ── TypeScript ────────────────────────────────────────────────────────────────
+*.tsbuildinfo
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ── OS / editor artifacts ─────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ── IDEs ──────────────────────────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# ── Generated / large binary assets ──────────────────────────────────────────
+# The frames.bin bundle is regenerated via: node scripts/pack-frames.mjs
+public/frames.bin
+
+# Keep the individual source frames in the repo so others can re-pack them.
+# If the frames directory is too large, uncomment the line below instead:
+# public/frames/
+
+# ── Cache ─────────────────────────────────────────────────────────────────────
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+
+# ── Miscellaneous ─────────────────────────────────────────────────────────────
+*.pem
+*.key
+.gemini/
+public/robots.txt
+
+
+Docs
