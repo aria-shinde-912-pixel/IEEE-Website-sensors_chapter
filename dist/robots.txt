@@ -1,0 +1,12 @@
+# robots.txt — IEEE Student Chapter
+# https://ieee-studentchapter.org/robots.txt
+
+User-agent: *
+Allow: /
+
+# Block crawlers from Vite internals / API routes
+Disallow: /api/
+Disallow: /@vite/
+Disallow: /@react-refresh
+
+Sitemap: https://ieee-studentchapter.org/sitemap.xml
