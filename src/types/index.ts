@@ -8,7 +8,7 @@ export interface Event {
   date: string;          // "DD MONTH YYYY" format per IEEE guidelines
   time?: string;         // "2:00 p.m. ET/18:00 UTC-05" format
   location: string;
-  description: string;
+  excerpt: string;
   image: string;
   imageAlt: string;
   registrationUrl?: string;
@@ -16,31 +16,32 @@ export interface Event {
 }
 
 export interface BlogPost {
-  id: number | string;
+  id: number;
   slug: string;
   title: string;
-  category: string;
   excerpt: string;
-  content?: string;      // Full article body for detail page
-  date: string;          // "DD MONTH YYYY"
+  content?: string;
   author: string;
-  authorAvatar?: string;
-  image: string;
-  imageAlt: string;
-  featured?: boolean;
+  date: string;
+  image?: string;
+  imageAlt?: string;
   tags?: string[];
+  category?: string;
+  featured?: boolean;
 }
 
 export interface TeamMember {
   id: number | string;
   name: string;
   role: string;
-  bio: string;
-  avatar: string;
+  bio?: string;
+  avatar?: string;       // kept for legacy; use photoKey + pfps.bin for real photos
+  photoKey?: string;     // key in pfps.manifest.json → pfps.bin lookup
   email?: string;
   linkedin?: string;
   github?: string;
   program?: string;      // e.g., "Electrical Engineering, Class of 2026"
+  team: string;          // section grouping key
 }
 
 export interface ContactFormData {

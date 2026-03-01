@@ -1,0 +1,160 @@
+{
+  "created": "2026-03-01T05:39:11.582Z",
+  "note": "Flat map of { photoKey: dataURI }. Fetch /pfps.bin, decompress gzip, JSON.parse.",
+  "assets": [
+    {
+      "key": "Aadesh_Bendre_Anchoring_lead",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Aadesh_Bendre_Anchoring_lead.webp",
+      "outputBytes": 48052,
+      "originalBytes": 130864,
+      "compressionRatio": "63.3%"
+    },
+    {
+      "key": "Aarvee_Nimbalkar_Event_Management_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Aarvee_Nimbalkar_Event_Management_Member.webp",
+      "outputBytes": 39422,
+      "originalBytes": 2056020,
+      "compressionRatio": "98.1%"
+    },
+    {
+      "key": "Abubakar_Bagwan_Photography_Lead",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Abubakar_Bagwan_Photography_Lead.webp",
+      "outputBytes": 25906,
+      "originalBytes": 45707,
+      "compressionRatio": "43.3%"
+    },
+    {
+      "key": "Anushka_Kedar_Social_Media_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Anushka_Kedar_Social_Media_Member.webp",
+      "outputBytes": 40142,
+      "originalBytes": 711814,
+      "compressionRatio": "94.4%"
+    },
+    {
+      "key": "Ashish_Pingale_Webmaster_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Ashish_Pingale_Webmaster_Member.webp",
+      "outputBytes": 21432,
+      "originalBytes": 644240,
+      "compressionRatio": "96.7%"
+    },
+    {
+      "key": "Dipali_Wanvade_Research_Publication_Funding_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Dipali_Wanvade_Research_Publication_Funding_Member.webp",
+      "outputBytes": 31278,
+      "originalBytes": 24618,
+      "compressionRatio": "-27.1%"
+    },
+    {
+      "key": "Jiya_Sharma_Event_Management_Lead",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Jiya_Sharma_Event_Management_Lead.webp",
+      "outputBytes": 23102,
+      "originalBytes": 469519,
+      "compressionRatio": "95.1%"
+    },
+    {
+      "key": "Krunal_Patil_Webmaster_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Krunal_Patil_Webmaster_Member.webp",
+      "outputBytes": 85794,
+      "originalBytes": 6447890,
+      "compressionRatio": "98.7%"
+    },
+    {
+      "key": "Mohd_Ali_Pathan_Vice_Chair",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Mohd_Ali_Pathan_Vice_Chair.webp",
+      "outputBytes": 43280,
+      "originalBytes": 2535862,
+      "compressionRatio": "98.3%"
+    },
+    {
+      "key": "Mrunali_Jagtap_Newsletter_And_Content_Lead",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Mrunali_Jagtap_Newsletter_And_Content_Lead.webp",
+      "outputBytes": 16434,
+      "originalBytes": 1713488,
+      "compressionRatio": "99.0%"
+    },
+    {
+      "key": "Nisha_Lende_Design_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Nisha_Lende_Design_Member.webp",
+      "outputBytes": 29492,
+      "originalBytes": 131394,
+      "compressionRatio": "77.6%"
+    },
+    {
+      "key": "Priti_Zope_Anchoring_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Priti_Zope_Anchoring_Member.webp",
+      "outputBytes": 22496,
+      "originalBytes": 48671,
+      "compressionRatio": "53.8%"
+    },
+    {
+      "key": "Ram_Gaikwad_Research_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Ram_Gaikwad_Research_Member.webp",
+      "outputBytes": 24022,
+      "originalBytes": 2242262,
+      "compressionRatio": "98.9%"
+    },
+    {
+      "key": "Rushikesh_Pawar_Member_Relation_and_Sponser_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Rushikesh_Pawar_Member_Relation_and_Sponser_Member.webp",
+      "outputBytes": 21642,
+      "originalBytes": 4632155,
+      "compressionRatio": "99.5%"
+    },
+    {
+      "key": "Saee_Kadam_Chair",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Saee_Kadam_Chair.webp",
+      "outputBytes": 43412,
+      "originalBytes": 330694,
+      "compressionRatio": "86.9%"
+    },
+    {
+      "key": "Saif_Dalwale_Social_Media_Lead",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Saif_Dalwale_Social_Media_Lead.webp",
+      "outputBytes": 28080,
+      "originalBytes": 187982,
+      "compressionRatio": "85.1%"
+    },
+    {
+      "key": "Sakib_Shaikh_Design_Lead",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Sakib_Shaikh_Design_Lead.webp",
+      "outputBytes": 27812,
+      "originalBytes": 447221,
+      "compressionRatio": "93.8%"
+    },
+    {
+      "key": "Shyam_Lambat_Treasurer",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Shyam_Lambat_Treasurer.webp",
+      "outputBytes": 16182,
+      "originalBytes": 680311,
+      "compressionRatio": "97.6%"
+    },
+    {
+      "key": "Siddhi_Navale_Newsletter_And_Content_Member",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Siddhi_Navale_Newsletter_And_Content_Member.webp",
+      "outputBytes": 79090,
+      "originalBytes": 679924,
+      "compressionRatio": "88.4%"
+    },
+    {
+      "key": "Smit_Gajbhiye_Webmaster_Lead",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Smit_Gajbhiye_Webmaster_Lead.webp",
+      "outputBytes": 26910,
+      "originalBytes": 324783,
+      "compressionRatio": "91.7%"
+    },
+    {
+      "key": "Snehal_Thombare_Member_Relation_and_Sponser_Lead",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Snehal_Thombare_Member_Relation_and_Sponser_Lead.webp",
+      "outputBytes": 28760,
+      "originalBytes": 2264997,
+      "compressionRatio": "98.7%"
+    },
+    {
+      "key": "Soham_Gupta_Secretary",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Soham_Gupta_Secretary.webp",
+      "outputBytes": 66898,
+      "originalBytes": 278399,
+      "compressionRatio": "76.0%"
+    }
+  ]
+}

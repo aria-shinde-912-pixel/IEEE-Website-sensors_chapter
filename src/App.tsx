@@ -5,36 +5,37 @@ import { SiteHeader } from './components/layout/SiteHeader';
 import { SiteFooter } from './components/layout/SiteFooter';
 import { CookieConsentBanner } from './components/layout/CookieConsentBanner';
 import { BreadcrumbNav } from './components/layout/BreadcrumbNav';
-
-// Pages — lazy-loaded except Home (entry point)
-import HomePage from './pages/home';
 import { lazy, Suspense } from 'react';
 
-const AboutPage = lazy(() => import('./pages/about'));
-const EventsPage = lazy(() => import('./pages/events'));
-const EventDetailPage = lazy(() => import('./pages/event-detail'));
-const TeamPage = lazy(() => import('./pages/team'));
-const BlogPage = lazy(() => import('./pages/blog'));
-const BlogPostPage = lazy(() => import('./pages/blog-post'));
-const ContactPage = lazy(() => import('./pages/contact'));
-const JoinPage = lazy(() => import('./pages/join'));
-const NotFoundPage = lazy(() => import('./pages/not-found'));
+// ── All pages lazy — including Home.
+// This stops home.tsx (98 KB) being parsed on every other route.
+const HomePage       = lazy(() => import('./pages/home'));
+const AboutPage      = lazy(() => import('./pages/about'));
+const EventsPage     = lazy(() => import('./pages/events'));
+const TeamPage       = lazy(() => import('./pages/team'));
+// const BlogPage       = lazy(() => import('./pages/blog'));
+// const BlogPostPage   = lazy(() => import('./pages/blog-post'));
+// const ContactPage    = lazy(() => import('./pages/contact'));
+// const JoinPage       = lazy(() => import('./pages/join'));
+const NotFoundPage   = lazy(() => import('./pages/not-found'));
 const ComingSoonPage = lazy(() => import('./pages/coming-soon'));
 
-// Loading fallback
 function PageLoader() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center">
+    <div
+      // Fixed height prevents CLS — matches typical page min-height
+      className="flex min-h-[60vh] items-center justify-center"
+      aria-label="Loading page"
+      role="status"
+    >
       <div className="h-10 w-10 animate-spin rounded-full border-4 border-ieee-blue border-t-transparent" />
     </div>
   );
 }
 
-// Layout — persistent shell wrapping all routes
 function Layout() {
   return (
     <>
-      {/* Skip-to-content link (WCAG 2.0 Level A) */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-ieee-blue focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
@@ -42,26 +43,18 @@ function Layout() {
         Skip to main content
       </a>
 
-      {/* Enterprise-wide IEEE meta-navigation */}
       <MetaNavigation />
-
-      {/* Chapter site header */}
       <SiteHeader />
-
-      {/* Breadcrumb (hidden on home, shown on sub-pages) */}
       <BreadcrumbNav />
 
-      {/* Page content */}
-      <main id="main-content">
+      {/* min-h prevents footer CLS shift while lazy page loads */}
+      <main id="main-content" className="min-h-[60vh]">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
       </main>
 
-      {/* IEEE-compliant footer */}
       <SiteFooter />
-
-      {/* GDPR cookie consent banner */}
       <CookieConsentBanner />
     </>
   );
@@ -73,87 +66,17 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route
-              path="/about"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <AboutPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/events"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <EventsPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/events/:slug"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <EventDetailPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/team"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <TeamPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/blog"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <BlogPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/blog/:slug"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <BlogPostPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/contact"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <ContactPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/join"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <JoinPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/coming-soon"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <ComingSoonPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="*"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <NotFoundPage />
-                </Suspense>
-              }
-            />
+            <Route path="/"            element={<HomePage />} />
+            <Route path="/about"       element={<AboutPage />} />
+            <Route path="/events"      element={<EventsPage />} />
+            <Route path="/events/:slug" element={<ComingSoonPage />} />
+            <Route path="/team"        element={<TeamPage />} />
+            <Route path="/blog"        element={<ComingSoonPage />} />
+            <Route path="/blog/:slug"  element={<ComingSoonPage />} />
+            <Route path="/contact"     element={<ComingSoonPage />} />
+            <Route path="/join"        element={<ComingSoonPage />} />
+            <Route path="/coming-soon" element={<ComingSoonPage />} />
+            <Route path="*"            element={<NotFoundPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

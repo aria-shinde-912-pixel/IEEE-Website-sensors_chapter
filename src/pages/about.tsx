@@ -87,7 +87,7 @@ export default function AboutPage() {
       <section className="bg-ieee-blue py-16 text-center text-white md:py-20">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8 lg:px-16">
           <h1 className="mb-4 text-4xl font-black tracking-tight text-white md:text-5xl">
-            About Our Chapter
+            About our IEEE Student Chapter
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-white/80">
             IEEE Student Chapter — advancing technology, building community, and shaping the next
