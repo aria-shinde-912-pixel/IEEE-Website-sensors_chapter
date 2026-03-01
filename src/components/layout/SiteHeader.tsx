@@ -105,13 +105,13 @@ export function SiteHeader() {
               className="hidden md:flex items-center focus-visible:outline-2 focus-visible:outline-ieee-blue"
               style={{ minWidth: '100px', minHeight: '33px' }}
             >
-              <img
+              {/* <img
                 alt="IEEE"
                 src="/templates/ieee-logo.png"
                 className="h-8 w-auto object-contain"
                 width={120}
                 height={40}
-              />
+              /> */}
             </a>
 
             {/* Search icon (accessible) */}
