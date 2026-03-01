@@ -11,7 +11,7 @@ export const EVENTS = [
     excerpt:
       'Inauguration of the IEEE Student Chapter at ADYPSOE, featuring keynote speeches, networking, and a roadmap for the year ahead.',
     image:
-      'src/assets/Inauguration_Ceremony_Invitation.webp',
+      '/Inauguration_Ceremony_Invitation.webp',
     imageAlt: 'Inauguration Ceremony Invitation',
     featured: true,
     slug: 'inauguration-ceremony-invitation',
@@ -26,7 +26,7 @@ export const EVENTS = [
     title: 'MUDRA MANTHAN',
     excerpt: 'A competition to showcase creative ideas and designs for the ADYPSOE Student Chapter logo, fostering innovation and engagement among members.',
     image:
-      'src/assets/Logo_Competition.webp',
+      '/Logo_Competition.webp',
     imageAlt: 'Logo Competition',
     featured: false,
     slug: 'logo-competition',

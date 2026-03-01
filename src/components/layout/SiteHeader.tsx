@@ -57,7 +57,7 @@ export function SiteHeader() {
             >
               {/* IEEE Circle Badge */}
               <img
-                src="src\assets\Logo.webp"
+                src="/Logo.webp"
                 alt="IEEE ADYPSOE Student Branch Logo"
                 className="h-12 w-12 rounded-full object-contain md:h-14 md:w-14"
                 width={56}

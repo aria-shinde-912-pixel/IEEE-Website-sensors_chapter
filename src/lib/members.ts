@@ -126,7 +126,7 @@ export const MEMBERS: TeamMember[] = [
         team: 'counselor',
         email: 'ankita.tidake@gmail.com',
         linkedin: linkedin('https://www.linkedin.com/in/dr-ankita-harshad-tidake-13b2799b'),
-        // photoKey: 'Dr_Ankita_Tidake_Counselor',
+        photoKey: 'Dr_Ankita_Tidake_Counselor',
     },
   // ── Core Committee ──────────────────────────────────────────────────────────
   {

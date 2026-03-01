@@ -1,5 +1,5 @@
 {
-  "created": "2026-03-01T05:39:11.582Z",
+  "created": "2026-03-01T07:27:52.137Z",
   "note": "Flat map of { photoKey: dataURI }. Fetch /pfps.bin, decompress gzip, JSON.parse.",
   "assets": [
     {
@@ -43,6 +43,13 @@
       "outputBytes": 31278,
       "originalBytes": 24618,
       "compressionRatio": "-27.1%"
+    },
+    {
+      "key": "Dr_Ankita_Tidake_Counselor",
+      "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Dr_Ankita_Tidake_Counselor.webp",
+      "outputBytes": 9738,
+      "originalBytes": 12871,
+      "compressionRatio": "24.3%"
     },
     {
       "key": "Jiya_Sharma_Event_Management_Lead",
