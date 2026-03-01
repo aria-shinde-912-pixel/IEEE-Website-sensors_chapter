@@ -49,7 +49,7 @@ export function SiteFooter() {
                 { href: '/team', label: 'Leadership Team' },
                 { href: '/blog', label: 'News & Blog' },
                 { href: '/contact', label: 'Contact' },
-                { href: '/join', label: 'Join IEEE' },
+                { href: 'https://www.ieee.org/join', label: 'Join IEEE' },
               ].map(({ href, label }) => (
                 <li key={href}>
                   <a

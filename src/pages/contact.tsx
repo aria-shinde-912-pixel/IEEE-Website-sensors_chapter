@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Mail, MapPin, Clock, CheckCircle, AlertCircle } from 'lucide-react';
-import type { ContactFormData } from '@/types';
+import type { ContactFormData } from '@/types/index';
 
 const INQUIRY_TYPES = [
   'General inquiry',
@@ -32,7 +32,7 @@ export default function ContactPage() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const handleChange = (field: keyof ContactFormData, value: string) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
+    setForm((prev: ContactFormData) => ({ ...prev, [field]: value }));
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {

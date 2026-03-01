@@ -1,3 +1,4 @@
+import React from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import {
@@ -61,13 +62,13 @@ export function BreadcrumbNav() {
             {segments.map((seg, i) => {
               const isLast = i === segments.length - 1;
               return (
-                <BreadcrumbItem key={seg.href}>
-                  {isLast ? (
-                    <BreadcrumbPage className="text-xs font-semibold text-ieee-navy">
-                      {seg.label}
-                    </BreadcrumbPage>
-                  ) : (
-                    <>
+                <React.Fragment key={seg.href}>
+                  <BreadcrumbItem>
+                    {isLast ? (
+                      <BreadcrumbPage className="text-xs font-semibold text-ieee-navy">
+                        {seg.label}
+                      </BreadcrumbPage>
+                    ) : (
                       <BreadcrumbLink asChild>
                         <Link
                           to={seg.href}
@@ -76,12 +77,14 @@ export function BreadcrumbNav() {
                           {seg.label}
                         </Link>
                       </BreadcrumbLink>
-                      <BreadcrumbSeparator>
-                        <ChevronRight className="h-3 w-3 text-ieee-gray" aria-hidden="true" />
-                      </BreadcrumbSeparator>
-                    </>
+                    )}
+                  </BreadcrumbItem>
+                  {!isLast && (
+                    <BreadcrumbSeparator>
+                      <ChevronRight className="h-3 w-3 text-ieee-gray" aria-hidden="true" />
+                    </BreadcrumbSeparator>
                   )}
-                </BreadcrumbItem>
+                </React.Fragment>
               );
             })}
           </BreadcrumbList>

@@ -6,14 +6,17 @@ import { NumberTicker } from '@/components/ui/number-ticker';
 import { Separator } from '@/components/ui/separator';
 import {
   Users,
-  Calendar,
-  Award,
-  Globe,
   ArrowRight,
   Zap,
   GraduationCap,
   ArrowUpRight,
 } from 'lucide-react';
+
+// ─── Data ────────────────────────────────────────────────────────────────
+
+import { EVENTS } from '@/lib/events';
+import { STATS } from '@/lib/index';
+// import { BLOG_POSTS } from '@/lib/blogs';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -23,86 +26,8 @@ const FRAMES_BIN_URL = '/frames.bin';
 const HERO_FALLBACK_IMAGE =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuCeMWXR3uvQNgHB1bYxsD61GJcbIfbQ1BBRQBK2nobIzaljhVrbjtm1UbeVBJwsXjlTdu-ceUbVno3acIROLd_ceeS5Mkgz67EjnX3l0OxsMaa468m99QEIotii7EQ9NDoW6lMf0x0w-btqDY1cs04DU1eFloGBeBZc3D8dkjfNSiF557tG2VS8MmTbtvYyiLWWIjMUbtunQMYvAZDyDQMepf0cQWfv5mClvch1Re3aFDy71fdbuGq439KdIOERYNmk0mymITeWQ5s';
 
-const STATS = [
-  { id: 'members', label: 'Members', value: 420, suffix: '+', icon: Users },
-  { id: 'events', label: 'Events', value: 40, suffix: '+', icon: Calendar },
-  { id: 'years', label: 'Years Active', value: 12, suffix: '', icon: Award },
-  { id: 'countries', label: 'Countries', value: 15, suffix: '', icon: Globe },
-];
 
-const EVENTS = [
-  {
-    id: 1,
-    category: 'Workshop',
-    date: '15 OCT 2024',
-    location: 'Engineering Hall',
-    title: 'Mastering Python for Modern Robotics',
-    excerpt:
-      'Learn to build advanced control systems using Python. From sensor integration to motion planning, this hands-on workshop covers the essentials.',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBLKi0I8IitFZK7cbiI9wmQY3jz1XBPkL3vviIz1O4YgSaZTyy__X_77LeL7veWyqzcGUwdCpxjOlXh0Js3cc3WTsbrINXRoEbqPXSGRZX9K74ZDd0GUEP0sTA1VruLUYigrG9dWCJQDNBHeDj6ZsRmTzLZQFpjm9dRPLZqc_XRM7voDCywKiTqiAmEFMvP3fS9iT9d2IQG5fU-IVcRSRwp5Zu0BReZgkB8QpUB3E4HZfKm-PvcXK6um4d0cn_vFsCgfMEcrpdQjW0',
-    imageAlt: 'Python Workshop',
-    featured: true,
-    slug: 'mastering-python-robotics',
-  },
-  {
-    id: 2,
-    category: 'Guest Lecture',
-    date: '22 OCT 2024',
-    location: 'Virtual Session',
-    title: 'Future of AI in Power Systems',
-    excerpt: 'Exploring AI-driven advancements in modern power grid management.',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBJLF0u5alh159khthkg69BQPVSiaTGCpFM58xUj4fS36KSFHf6_pP7TI3ZukkAicPTxtzMxOS5qR3cf9uZ-z9ZuXG-h-5Le12f1ktdqFmSHquRJE0M1kA82aG8zrmgr-2rsFakCtYp2eBsaIJ6SjIHjwnq4xKFHTFX8e1C3hiA52BAOJgz4kKzcAwJDv0nrKwMUFXDxH3f4IJ3lgxtuJpyjCitYPLWnQZtV7CFwnfZPemcsJ7EYSlGO7suACC8wFykuXY5UYM1g0k',
-    imageAlt: 'AI Guest Lecture',
-    featured: false,
-    slug: 'future-ai-power-systems',
-  },
-  {
-    id: 3,
-    category: 'Networking',
-    date: '05 NOV 2024',
-    location: 'Ballroom',
-    title: 'Industry Night with Recruiters',
-    excerpt: 'Connect with top engineering firms and explore career opportunities.',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuB6aC4hqJzMwmtik2_IQtjqNQvdoWrdnP0Q0iRkfDtMfLteScHPF9WnjzhH3JVlnpjo7fRmPlNvkkyHY6oo9Uo1PmyceC_xl8SFuSJ2IopW7b5BjL9WEsYPMp4e1BTYtmHwVzzB6nI0J5ErcyoP7P2pTZLfqoU78UHAptQCxIHhUjT1yFIWGR8Wo6erK0sC3OWNBHbLQ_UQJcu3NnkxDT-YvUVpLky0x754aA10fmE7jfOxzyuWi_LQ4A1zGI_dYZdwElrBsh-UJWg',
-    imageAlt: 'Industry Networking',
-    featured: false,
-    slug: 'industry-night-recruiters',
-  },
-];
 
-const BLOG_POSTS = [
-  {
-    id: 1,
-    category: 'Event Recap',
-    slug: 'hackathon-winners',
-    title: 'Annual Hackathon Winners Announced: Shaping Sustainable Cities',
-    excerpt:
-      'This year\'s "Hack for Good" brought together over 150 students to solve local community challenges. Team "SolarSave" took the grand prize with their innovative energy monitoring solution that reduces household waste by 30%.',
-    date: '28 SEP 2024',
-    author: 'Sarah Chen',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAMLq_cy-wHldyne_JMoIEUh7joClhAS_jK6MQPlZOT_vK_dFPk1Ea7289SS2V3k0f_c3pEGJS5E1UhzWBbtIY-YwMwogmH0-bo-N-8FcPlJI7aUni2R0qQZ2DkeVurw8X1vrHS7grIrVDg9b7O_IJ6zS9fXBEwLszG8IiWEB3VyPIu0U8q22JVWAYYSyF8rp3BueA0YyJqlP8SqHNpkbkfMAxEabRtXbEu2G6aiBfd9bVMvesvPakaAkZYoE8JkKoSKx1ahzjqphk',
-    imageAlt: 'Hardware circuit board',
-    featured: true,
-  },
-  {
-    id: 2,
-    category: 'Interview',
-    slug: 'interview-davis',
-    title: 'Sustainable Tech: A Chat with Prof. Davis',
-    excerpt:
-      'We sat down with Dr. Davis from the Electrical Engineering department to discuss the future of renewable energy grids and what role students can play in the upcoming green revolution.',
-    date: '15 SEP 2024',
-    author: 'James Wu',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBG0yclMDTsOjM_19fITp3JDMngAHYuB5Z_W4fKwQpBprx5lE45fheqDTE0lE2uNBFeac89BFKdhMyB4PLen6tKhJGQ14wiJcSBXZav_2KYgCXHSeQCttxvP8OO41HzfUTWiQySmULUr958F9i4JY-obdx7XkoCbiBPaFwtO4B20eOK2DGHp2tJSyP_IKZ2gnkoZ6ncJmQVP0xb2WJuARFZZuKohYKbJ1uKUU75IMDFF2QoJ2vxgT-P5zmsshE9fIYPvnzUUFS6CE0',
-    imageAlt: 'Sustainable technology project',
-    featured: false,
-  },
-];
 
 // ─── Hero with scroll-scrubbed canvas animation ───────────────────────────────
 
@@ -231,7 +156,7 @@ const StorytellingHero = memo(function StorytellingHero() {
 
         {/* SEO-only first frame reference */}
         <img
-          src="/frames/frame_000000.webp"
+          src="/frame_000000.webp"
           alt="Abstract 3D network expanding into a global grid representing IEEE's mission."
           className="sr-only"
         />
@@ -419,7 +344,7 @@ function HomePage() {
                 id="events-heading"
                 className="mb-4 font-display text-5xl font-black tracking-tight text-ieee-navy md:text-6xl"
               >
-                Upcoming events
+                Events
               </h2>
               <p className="text-lg leading-relaxed text-slate-500">
                 Immersive workshops, technical seminars, and networking sessions designed for future innovators.
@@ -474,34 +399,52 @@ function HomePage() {
 
             {/* Secondary events */}
             <div className="col-span-12 flex flex-col gap-8 lg:col-span-5">
-              {EVENTS.slice(1).map((event) => (
-                <article key={event.id} className="group relative h-[284px] overflow-hidden rounded-3xl bg-slate-900 shadow-xl">
-                  <img
-                    src={event.image}
-                    alt={event.imageAlt}
-                    className="h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ieee-navy/90 to-transparent" />
-                  <div className="absolute bottom-8 left-8 right-8">
-                    <span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-ieee-blue">
-                      {event.category}
-                    </span>
-                    <h3 className="mb-4 font-display text-2xl font-black leading-tight text-white transition-colors group-hover:text-blue-200">
-                      {event.title}
-                    </h3>
-                    <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-white/60">
-                      <span>{event.date}</span>
-                      <span>{event.location}</span>
-                    </div>
+              {/* Card 1 — EVENTS[1] */}
+              <article className="group relative h-[284px] overflow-hidden rounded-3xl bg-slate-900 shadow-xl">
+                <img
+                  src={EVENTS[1].image}
+                  alt={EVENTS[1].imageAlt}
+                  className="h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ieee-navy/90 to-transparent" />
+                <div className="absolute bottom-8 left-8 right-8">
+                  <span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-ieee-blue">
+                    {EVENTS[1].category}
+                  </span>
+                  <h3 className="mb-4 font-display text-2xl font-black leading-tight text-white transition-colors group-hover:text-blue-200">
+                    {EVENTS[1].title}
+                  </h3>
+                  <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-white/60">
+                    <span>{EVENTS[1].date}</span>
+                    <span>{EVENTS[1].location}</span>
                   </div>
-                  <Link
-                    to={`/events/${event.slug}`}
-                    className="absolute inset-0"
-                    aria-label={`View details for ${event.title}`}
-                  />
-                </article>
-              ))}
+                </div>
+                <Link
+                  to={`/events/${EVENTS[1].slug}`}
+                  className="absolute inset-0"
+                  aria-label={`View details for ${EVENTS[1].title}`}
+                />
+              </article>
+
+              {/* Card 2 — View More Events CTA */}
+              <Link
+                to="/events"
+                className="group relative flex h-[284px] flex-col items-center justify-center gap-5 overflow-hidden rounded-3xl bg-slate-900 shadow-xl transition-all duration-500 hover:shadow-ieee-blue/20"
+              >
+                {/* Subtle animated gradient background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-ieee-navy via-slate-900 to-ieee-blue/30 transition-all duration-500 group-hover:from-ieee-blue/20 group-hover:to-ieee-navy" />
+                {/* Decorative glow blob */}
+                <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-ieee-blue/20 blur-3xl transition-all duration-500 group-hover:bg-ieee-blue/40" />
+
+                <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-ieee-blue/40 bg-ieee-blue/20 transition-all duration-300 group-hover:border-ieee-blue group-hover:bg-ieee-blue/30">
+                  <ArrowUpRight className="h-6 w-6 text-ieee-blue transition-transform duration-300 group-hover:scale-125" aria-hidden="true" />
+                </div>
+                <div className="relative z-10 text-center">
+                  <p className="font-display text-2xl font-black text-white">View All Events</p>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-white/50">Explore the full calendar</p>
+                </div>
+              </Link>
             </div>
           </div>
         </section>
@@ -525,9 +468,9 @@ function HomePage() {
                   loading="lazy"
                 />
                 <div className="absolute -bottom-6 -right-6 z-20 hidden rounded-2xl border border-slate-100 bg-white p-8 shadow-xl md:block">
-                  <span className="block font-display text-4xl font-black text-ieee-blue">15+</span>
+                  <span className="block font-display text-4xl font-black text-ieee-blue">26+</span>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
-                    Industry Partners
+                    Student Volunteers
                   </span>
                 </div>
               </div>
@@ -538,7 +481,7 @@ function HomePage() {
                   id="about-heading"
                   className="mb-8 font-display text-4xl font-black leading-tight text-ieee-navy md:text-5xl"
                 >
-                  About our chapter
+                  About our IEEE Student Chapter
                 </h2>
                 <p className="mb-6 text-lg leading-relaxed text-slate-600">
                   IEEE is the world's largest technical professional organization dedicated to advancing
@@ -584,8 +527,8 @@ function HomePage() {
         <Separator />
 
         {/* Section 5 — Blog */}
-        <section aria-labelledby="blog-heading" className="mx-auto max-w-[1440px] px-4 pb-32 pt-24 md:px-10">
-          {/* Header */}
+        {/* <section aria-labelledby="blog-heading" className="mx-auto max-w-[1440px] px-4 pb-32 pt-24 md:px-10">
+          Header
           <div className="mb-20 flex items-start justify-between">
             <div>
               <h2
@@ -606,9 +549,9 @@ function HomePage() {
             </Link>
           </div>
 
-          {/* Posts grid */}
+          Posts grid
           <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2 lg:grid-cols-3">
-            {/* Featured post */}
+            Featured post
             <article className="group lg:col-span-2">
               <div className="relative mb-8 h-[500px] overflow-hidden rounded-[2.5rem] shadow-xl">
                 <img
@@ -652,7 +595,7 @@ function HomePage() {
               </Link>
             </article>
 
-            {/* Secondary post */}
+            Secondary post
             <article className="group">
               <div className="mb-6 h-[350px] overflow-hidden rounded-[2rem] shadow-lg">
                 <img
@@ -688,7 +631,7 @@ function HomePage() {
             </article>
           </div>
 
-          {/* Mobile view all */}
+          Mobile view all
           <div className="mt-10 text-center md:hidden">
             <Link
               to="/blog"
@@ -697,7 +640,7 @@ function HomePage() {
               View All Posts <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-        </section>
+        </section> */}
 
         {/* Section 6 — CTA Banner */}
         <section aria-labelledby="cta-heading" className="mx-auto max-w-[1440px] px-4 pb-24 md:px-10">

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Search, Globe } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -50,21 +50,30 @@ export function SiteHeader() {
         <div className="flex h-16 items-center justify-between md:h-20">
 
           {/* Left: ChapterWordmark — site identifier */}
-          <Link
-            to="/"
-            aria-label="IEEE Student Chapter — go to home page"
-            className="flex items-center gap-3 text-ieee-navy focus-visible:outline-2 focus-visible:outline-ieee-blue"
-          >
-            <Globe className="h-8 w-8 text-ieee-blue" aria-hidden="true" />
-            <div className="flex flex-col leading-none">
-              <span className="text-xl font-black tracking-tight text-ieee-blue md:text-2xl">
-                IEEE
-              </span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
-                Student Chapter
-              </span>
-            </div>
-          </Link>
+            <Link
+              to="/"
+              aria-label="MIT-ADT University IEEE Student Branch — go to home page"
+              className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-ieee-blue"
+            >
+              {/* IEEE Circle Badge */}
+              <img
+                src="/Logo.webp"
+                alt="IEEE ADYPSOE Student Branch Logo"
+                className="h-12 w-12 rounded-full object-contain md:h-14 md:w-14"
+                width={56}
+                height={56}
+              />
+
+              {/* College & Chapter Text */}
+              <div className="flex flex-col leading-tight">
+                <span className="text-sm font-bold text-slate-900 md:text-base">
+                  ADYPSOE
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-ieee-blue">
+                  IEEE Student Branch
+                </span>
+              </div>
+            </Link>
 
           {/* Center/Right: Desktop Navigation */}
           <nav
@@ -96,12 +105,13 @@ export function SiteHeader() {
               className="hidden md:flex items-center focus-visible:outline-2 focus-visible:outline-ieee-blue"
               style={{ minWidth: '100px', minHeight: '33px' }}
             >
-              <img
-                src="/templates/ieee-logo.png"
+              {/* <img
                 alt="IEEE"
+                src="/templates/ieee-logo.png"
                 className="h-8 w-auto object-contain"
-                style={{ minWidth: '100px', minHeight: '33px' }}
-              />
+                width={120}
+                height={40}
+              /> */}
             </a>
 
             {/* Search icon (accessible) */}
@@ -114,7 +124,7 @@ export function SiteHeader() {
 
             {/* Join CTA */}
             <Link
-              to="/join"
+              to="https://www.ieee.org/join"
               className="hidden rounded-full bg-ieee-blue px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white shadow-sm transition-all hover:bg-ieee-navy md:inline-flex"
             >
               Join IEEE
@@ -159,7 +169,7 @@ export function SiteHeader() {
               ))}
               <li className="mt-4 px-4">
                 <Link
-                  to="/join"
+                  to="https://www.ieee.org/join"
                   className="block rounded-full bg-ieee-blue py-3 text-center text-xs font-bold uppercase tracking-widest text-white"
                 >
                   Join IEEE

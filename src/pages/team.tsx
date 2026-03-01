@@ -1,230 +1,371 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Mail, Linkedin, Github, GraduationCap } from 'lucide-react';
-import type { TeamMember } from '@/types';
+import { Mail, Linkedin } from 'lucide-react';
+import { TEAM_SECTIONS, getMembersByTeam, getInitials } from '@/lib/members';
+import type { TeamMember, TeamSection } from '@/lib/members';
+import { useMemo, useState, useEffect, useRef } from 'react';
 
-const TEAM: TeamMember[] = [
-  {
-    id: 1,
-    name: 'Sarah Chen',
-    role: 'Chapter Chair',
-    bio: 'Electrical Engineering, Class of 2026. Passionate about renewable energy systems and IEEE outreach programs.',
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAMLq_cy-wHldyne_JMoIEUh7joClhAS_jK6MQPlZOT_vK_dFPk1Ea7289SS2V3k0f_c3pEGJS5E1UhzWBbtIY-YwMwogmH0-bo-N-8FcPlJI7aUni2R0qQZ2DkeVurw8X1vrHS7grIrVDg9b7O_IJ6zS9fXBEwLszG8IiWEB3VyPIu0U8q22JVWAYYSyF8rp3BueA0YyJqlP8SqHNpkbkfMAxEabRtXbEu2G6aiBfd9bVMvesvPakaAkZYoE8JkKoSKx1ahzjqphk',
-    email: 'chair@ieee-student.org',
-    linkedin: 'https://linkedin.com',
-    program: 'Electrical Engineering, Class of 2026',
-  },
-  {
-    id: 2,
-    name: 'James Wu',
-    role: 'Vice Chair',
-    bio: 'Computer Engineering, Class of 2026. Specializes in embedded systems and FPGA design for IoT applications.',
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBG0yclMDTsOjM_19fITp3JDMngAHYuB5Z_W4fKwQpBprx5lE45fheqDTE0lE2uNBFeac89BFKdhMyB4PLen6tKhJGQ14wiJcSBXZav_2KYgCXHSeQCttxvP8OO41HzfUTWiQySmULUr958F9i4JY-obdx7XkoCbiBPaFwtO4B20eOK2DGHp2tJSyP_IKZ2gnkoZ6ncJmQVP0xb2WJuARFZZuKohYKbJ1uKUU75IMDFF2QoJ2vxgT-P5zmsshE9fIYPvnzUUFS6CE0',
-    email: 'vicechair@ieee-student.org',
-    linkedin: 'https://linkedin.com',
-    github: 'https://github.com',
-    program: 'Computer Engineering, Class of 2026',
-  },
-  {
-    id: 3,
-    name: 'Priya Sharma',
-    role: 'Secretary',
-    bio: 'Biomedical Engineering, Class of 2027. Leads chapter communications and documentation. Interested in medical device innovation.',
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBLKi0I8IitFZK7cbiI9wmQY3jz1XBPkL3vviIz1O4YgSaZTyy__X_77LeL7veWyqzcGUwdCpxjOlXh0Js3cc3WTsbrINXRoEbqPXSGRZX9K74ZDd0GUEP0sTA1VruLUYigrG9dWCJQDNBHeDj6ZsRmTzLZQFpjm9dRPLZqc_XRM7voDCywKiTqiAmEFMvP3fS9iT9d2IQG5fU-IVcRSRwp5Zu0BReZgkB8QpUB3E4HZfKm-PvcXK6um4d0cn_vFsCgfMEcrpdQjW0',
-    email: 'secretary@ieee-student.org',
-    program: 'Biomedical Engineering, Class of 2027',
-  },
-  {
-    id: 4,
-    name: 'Marcus Johnson',
-    role: 'Treasurer',
-    bio: 'Electrical Engineering, Class of 2027. Oversees chapter budget and sponsors. Interested in power electronics and EV technology.',
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBJLF0u5alh159khthkg69BQPVSiaTGCpFM58xUj4fS36KSFHf6_pP7TI3ZukkAicPTxtzMxOS5qR3cf9uZ-z9ZuXG-h-5Le12f1ktdqFmSHquRJE0M1kA82aG8zrmgr-2rsFakCtYp2eBsaIJ6SjIHjwnq4xKFHTFX8e1C3hiA52BAOJgz4kKzcAwJDv0nrKwMUFXDxH3f4IJ3lgxtuJpyjCitYPLWnQZtV7CFwnfZPemcsJ7EYSlGO7suACC8wFykuXY5UYM1g0k',
-    email: 'treasurer@ieee-student.org',
-    linkedin: 'https://linkedin.com',
-    program: 'Electrical Engineering, Class of 2027',
-  },
-  {
-    id: 5,
-    name: 'Aisha Patel',
-    role: 'Events Director',
-    bio: 'Robotics Engineering, Class of 2025. Organizes all workshops, seminars, and industry nights. IEEE Robotics & Automation Society member.',
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB6aC4hqJzMwmtik2_IQtjqNQvdoWrdnP0Q0iRkfDtMfLteScHPF9WnjzhH3JVlnpjo7fRmPlNvkkyHY6oo9Uo1PmyceC_xl8SFuSJ2IopW7b5BjL9WEsYPMp4e1BTYtmHwVzzB6nI0J5ErcyoP7P2pTZLfqoU78UHAptQCxIHhUjT1yFIWGR8Wo6erK0sC3OWNBHbLQ_UQJcu3NnkxDT-YvUVpLky0x754aA10fmE7jfOxzyuWi_LQ4A1zGI_dYZdwElrBsh-UJWg',
-    email: 'events@ieee-student.org',
-    linkedin: 'https://linkedin.com',
-    program: 'Robotics Engineering, Class of 2025',
-  },
-  {
-    id: 6,
-    name: 'Daniel Kim',
-    role: 'Technical Director',
-    bio: "Computer Science, Class of 2026. Leads technical workshops and manages the chapter's digital infrastructure.",
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAAMGq5OwGPpAPL1l4cMoBfU3TRAkHaKNrROS5ky6PAidhVMSKphxAfDOiGRnib7f8u_EJIHL8AN-LcUYrUWNxgaNBZXZmUjKFU-Hqinc5PPp8FrdTgnks5pozluE49UnqHjgqcqJY5jbe9oaMaL5VIOTXJhRZhJaOqxBsvjzk2h7D4nlI3QuWl2ZrmDqecDRkYnwM1kiZOk-3JHugo__3jgAmLs8mJM0O-A5kTQF9Nhp2P9EbaeSN_RWl9eKcvYFWyFXVEYg1QeR0',
-    email: 'tech@ieee-student.org',
-    github: 'https://github.com',
-    program: 'Computer Science, Class of 2026',
-  },
-  {
-    id: 7,
-    name: 'Fatima Al-Hassan',
-    role: 'Outreach Coordinator',
-    bio: 'Environmental Engineering, Class of 2027. Coordinates community engagement, K–12 STEM outreach, and partnerships with local schools.',
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBLKi0I8IitFZK7cbiI9wmQY3jz1XBPkL3vviIz1O4YgSaZTyy__X_77LeL7veWyqzcGUwdCpxjOlXh0Js3cc3WTsbrINXRoEbqPXSGRZX9K74ZDd0GUEP0sTA1VruLUYigrG9dWCJQDNBHeDj6ZsRmTzLZQFpjm9dRPLZqc_XRM7voDCywKiTqiAmEFMvP3fS9iT9d2IQG5fU-IVcRSRwp5Zu0BReZgkB8QpUB3E4HZfKm-PvcXK6um4d0cn_vFsCgfMEcrpdQjW0',
-    email: 'outreach@ieee-student.org',
-    linkedin: 'https://linkedin.com',
-    program: 'Environmental Engineering, Class of 2027',
-  },
-  {
-    id: 8,
-    name: 'Lucas Rivera',
-    role: 'Webmaster',
-    bio: 'Software Engineering, Class of 2025. Develops and maintains the chapter\'s web presence and digital tools.',
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBJLF0u5alh159khthkg69BQPVSiaTGCpFM58xUj4fS36KSFHf6_pP7TI3ZukkAicPTxtzMxOS5qR3cf9uZ-z9ZuXG-h-5Le12f1ktdqFmSHquRJE0M1kA82aG8zrmgr-2rsFakCtYp2eBsaIJ6SjIHjwnq4xKFHTFX8e1C3hiA52BAOJgz4kKzcAwJDv0nrKwMUFXDxH3f4IJ3lgxtuJpyjCitYPLWnQZtV7CFwnfZPemcsJ7EYSlGO7suACC8wFykuXY5UYM1g0k',
-    email: 'webmaster@ieee-student.org',
-    github: 'https://github.com',
-    program: 'Software Engineering, Class of 2025',
-  },
+// ─── Photo loader ─────────────────────────────────────────────────────────────
+// pfps.bin is NOT fetched on module load — it is deferred until the browser is
+// idle (requestIdleCallback) so it never sits on the critical path.
+
+const CACHE_BUST = '2026-03-01';
+
+let photoCache: Record<string, string> | null = null;
+let photoPromise: Promise<Record<string, string>> | null = null;
+const photoListeners = new Set<() => void>();
+
+function loadPhotos(): Promise<Record<string, string>> {
+  if (photoCache) return Promise.resolve(photoCache);
+  if (photoPromise) return photoPromise;
+
+  photoPromise = fetch(`/pfps.bin?v=${CACHE_BUST}`, {
+    // Tell the browser this is low-priority — do not block rendering
+    priority: 'low' as RequestInit['priority'],
+  })
+    .then((r) => {
+      if (!r.ok) throw new Error(`pfps.bin ${r.status}`);
+      return r.arrayBuffer();
+    })
+    .then(async (buf) => {
+      let json: string;
+      try {
+        const ds = new DecompressionStream('gzip');
+        const w = ds.writable.getWriter();
+        w.write(new Uint8Array(buf));
+        w.close();
+        json = await new Response(ds.readable).text();
+      } catch {
+        json = new TextDecoder().decode(buf);
+      }
+      const parsed = JSON.parse(json) as Record<string, string | { format: string; data: string }>;
+      const flat: Record<string, string> = {};
+      for (const [k, v] of Object.entries(parsed)) {
+        flat[k] = typeof v === 'string' ? v : v.data;
+      }
+      photoCache = flat;
+      photoListeners.forEach((cb) => cb());
+      photoListeners.clear();
+      return photoCache;
+    })
+    .catch((err) => {
+      console.warn('[team] pfps.bin load failed:', err);
+      photoCache = {};
+      photoListeners.forEach((cb) => cb());
+      photoListeners.clear();
+      return photoCache!;
+    });
+
+  return photoPromise;
+}
+
+// Defer the fetch until the browser is idle (after FCP/LCP)
+function schedulePhotoLoad() {
+  if (typeof window === 'undefined') return;
+  if ('requestIdleCallback' in window) {
+    (window as Window & { requestIdleCallback: (cb: () => void) => void })
+      .requestIdleCallback(loadPhotos);
+  } else {
+    // Safari fallback — wait 300 ms after first paint
+    setTimeout(loadPhotos, 300);
+  }
+}
+
+// ─── usePhoto hook ────────────────────────────────────────────────────────────
+function usePhoto(photoKey: string | undefined): string | null {
+  const [, forceUpdate] = useState(0);
+  const scheduledRef = useRef(false);
+
+  useEffect(() => {
+    if (!photoKey) return;
+
+    // Trigger the deferred load the first time any Avatar mounts
+    if (!scheduledRef.current) {
+      scheduledRef.current = true;
+      schedulePhotoLoad();
+    }
+
+    if (photoCache !== null) return; // already resolved
+
+    const notify = () => forceUpdate((n) => n + 1);
+    photoListeners.add(notify);
+    return () => { photoListeners.delete(notify); };
+  }, [photoKey]);
+
+  if (!photoKey || photoCache === null) return null;
+  return photoCache[photoKey] ?? null;
+}
+
+// ─── Avatar ───────────────────────────────────────────────────────────────────
+const AVATAR_COLOURS = [
+  'bg-ieee-blue',
+  'bg-ieee-teal',
+  'bg-ieee-navy',
+  'bg-ieee-orange',
+  'bg-ieee-green-dark',
 ];
 
+function nameHash(name: string): number {
+  return name.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
+}
+
+function Avatar({ member }: { member: TeamMember }) {
+  const src = usePhoto(member.photoKey);
+  const initials = getInitials(member.name);
+  const colour = AVATAR_COLOURS[nameHash(member.name) % AVATAR_COLOURS.length];
+
+  return src ? (
+    <img
+      src={src}
+      alt={`Portrait of ${member.name}`}
+      // explicit dimensions eliminate the CLS shift on the photo strip
+      width={512}
+      height={512}
+      loading="lazy"
+      decoding="async"
+      className="h-full w-full object-cover object-top"
+    />
+  ) : (
+    <div
+      className={`flex h-full w-full items-center justify-center ${colour} select-none`}
+      aria-hidden="true"
+    >
+      <span className="text-2xl font-bold text-white">{initials}</span>
+    </div>
+  );
+}
+
+// ─── Role badge ───────────────────────────────────────────────────────────────
+const ROLE_BADGE: Record<string, string> = {
+  'Team Lead':         'bg-ieee-orange text-white',
+  'Chair':             'bg-ieee-navy text-white',
+  'Vice Chair':        'bg-ieee-blue text-white',
+  'Secretary':         'bg-ieee-teal text-white',
+  'Treasurer':         'bg-ieee-green-dark text-white',
+  'Counselor':         'bg-ieee-purple text-white',
+};
+
+function roleBadgeClass(role: string): string {
+  return ROLE_BADGE[role] ?? 'bg-slate-200 text-slate-700';
+}
+
+// ─── Member Card ──────────────────────────────────────────────────────────────
 function MemberCard({ member, index }: { member: TeamMember; index: number }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: (index % 4) * 0.08 }}
+      viewport={{ once: true, margin: '-48px' }}
+      transition={{ duration: 0.35, delay: (index % 4) * 0.06, ease: 'easeOut' }}
+      // Fixed min-height prevents CLS when photos load in after initials
+      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg focus-within:ring-2 focus-within:ring-ieee-blue"
+      aria-label={`${member.name}, ${member.role}`}
     >
-      <Card className="h-full border border-slate-200 text-center shadow-sm transition-shadow hover:shadow-md">
-        <CardContent className="flex flex-col items-center pt-8 pb-6">
-          <div className="mb-4 h-24 w-24 overflow-hidden rounded-full border-4 border-ieee-blue/20 bg-slate-100">
-            <img
-              src={member.avatar}
-              alt={`${member.name}, ${member.role} of IEEE Student Chapter.`}
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <h3 className="mb-1 text-lg font-bold text-ieee-navy">{member.name}</h3>
-          <Badge className="mb-2 bg-ieee-blue text-white text-xs">{member.role}</Badge>
-          {member.program && (
-            <div className="mb-3 flex items-center gap-1.5 text-xs text-slate-400">
-              <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{member.program}</span>
-            </div>
+      {/* Photo strip — explicit aspect-ratio prevents height shift */}
+      <div
+        className="relative w-full overflow-hidden bg-slate-100"
+        style={{ aspectRatio: '1 / 1' }}
+      >
+        <Avatar member={member} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/60 to-transparent" />
+      </div>
+
+      {/* Body */}
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+        <div className="mb-3">
+          <h3 className="text-base font-bold leading-tight text-ieee-navy group-hover:text-ieee-blue transition-colors duration-150">
+            {member.name}
+          </h3>
+          {member.role && (member.role !== 'Team Lead' && member.role !== 'Team Member') && (
+            <span className={`mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${roleBadgeClass(member.role)}`}>
+              {member.role}
+            </span>
           )}
-          <p className="mb-4 text-sm leading-relaxed text-slate-500">{member.bio}</p>
-          {/* Social links */}
-          <TooltipProvider>
-            <div className="flex gap-3">
-              {member.email && (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <a
-                      href={`mailto:${member.email}`}
-                      aria-label={`${member.name}'s email`}
-                      className="rounded-full bg-slate-100 p-2 text-slate-500 transition-colors hover:bg-ieee-blue hover:text-white"
-                    >
-                      <Mail className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </TooltipTrigger>
-                  <TooltipContent>Email {member.name}</TooltipContent>
-                </Tooltip>
-              )}
-              {member.linkedin && (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${member.name}'s LinkedIn profile`}
-                      className="rounded-full bg-slate-100 p-2 text-slate-500 transition-colors hover:bg-ieee-blue hover:text-white"
-                    >
-                      <Linkedin className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </TooltipTrigger>
-                  <TooltipContent>{member.name} on LinkedIn</TooltipContent>
-                </Tooltip>
-              )}
-              {member.github && (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <a
-                      href={member.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${member.name}'s GitHub profile`}
-                      className="rounded-full bg-slate-100 p-2 text-slate-500 transition-colors hover:bg-ieee-blue hover:text-white"
-                    >
-                      <Github className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </TooltipTrigger>
-                  <TooltipContent>{member.name} on GitHub</TooltipContent>
-                </Tooltip>
-              )}
-            </div>
-          </TooltipProvider>
-        </CardContent>
-      </Card>
+        </div>
+
+        <div className="flex-1" />
+
+        <TooltipProvider>
+          <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
+            {member.email && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <a
+                    href={`mailto:${member.email}`}
+                    aria-label={`Email ${member.name}`}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-ieee-blue hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ieee-blue"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">Email {member.name}</TooltipContent>
+              </Tooltip>
+            )}
+            {member.linkedin && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${member.name} on LinkedIn`}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-ieee-blue hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ieee-blue"
+                  >
+                    <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">{member.name} on LinkedIn</TooltipContent>
+              </Tooltip>
+            )}
+            {!member.email && !member.linkedin && (
+              <span className="text-xs text-slate-300 italic">No contact listed</span>
+            )}
+          </div>
+        </TooltipProvider>
+      </div>
     </motion.article>
   );
 }
 
-export default function TeamPage() {
-  const executives = TEAM.slice(0, 4);
-  const directors = TEAM.slice(4);
+// ─── Section block ────────────────────────────────────────────────────────────
+function TeamSectionBlock({ section }: { section: TeamSection }) {
+  const members = useMemo(() => getMembersByTeam(section.key), [section.key]);
+  if (members.length === 0) return null;
 
+  return (
+    <section
+      className={`py-16 md:py-20 ${section.alternate ? 'bg-slate-50' : 'bg-white'}`}
+      aria-labelledby={`section-${section.key}`}
+    >
+      <div className="mx-auto max-w-[1440px] px-4 md:px-8 lg:px-16">
+        <motion.div
+          initial={{ opacity: 0, x: -16 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-64px' }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
+          className="mb-10 flex flex-col gap-1 border-l-4 border-ieee-blue pl-4"
+        >
+          <h2
+            id={`section-${section.key}`}
+            className="text-2xl font-black tracking-tight text-ieee-navy md:text-3xl"
+          >
+            {section.label}
+          </h2>
+          {section.description && (
+            <p className="max-w-2xl text-sm text-slate-500 md:text-base">{section.description}</p>
+          )}
+          <p className="text-xs font-medium text-ieee-blue/70 mt-0.5">
+            {members.length} {members.length === 1 ? 'member' : 'members'}
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {members.map((m, i) => (
+            <MemberCard key={m.id} member={m} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
+export default function TeamPage() {
   return (
     <>
       <Helmet>
-        <title>Leadership Team — IEEE Student Chapter</title>
+        <title>Our Team — IEEE Student Chapter</title>
         <meta
           name="description"
-          content="Meet the leadership team of the IEEE Student Chapter — the elected officers and directors driving our mission forward."
+          content="Meet the students behind the IEEE Student Chapter — Counselor, core committee, and every team that makes the chapter run."
         />
       </Helmet>
 
-      {/* Hero */}
+      {/* Hero — inline bg so no external image fetch on critical path */}
+      <section className="relative overflow-hidden bg-ieee-blue py-20 text-white md:py-28">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rotate-45 bg-white/5" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-16 right-48 h-64 w-64 rotate-12 bg-ieee-navy/30" aria-hidden="true" />
+
+        <div className="relative mx-auto max-w-[1440px] px-4 md:px-8 lg:px-16">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+          >
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-white/60">
+              IEEE Student Chapter
+            </p>
+            {/* H1 is the LCP element — no animation delay on it */}
+            <h1 className="mb-4 text-4xl font-black tracking-tight md:text-5xl lg:text-6xl">
+              Meet Our Team
+            </h1>
+            <p className="max-w-2xl text-lg leading-relaxed text-white/80">
+              The IEEE Student Chapter is driven by a passionate group of students spanning
+              engineering, technology, and innovation. Together we advance technology for the
+              benefit of humanity.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12, ease: 'easeOut' }}
+            className="mt-8 flex flex-wrap gap-2"
+          >
+            {TEAM_SECTIONS.map((s) => {
+              const count = getMembersByTeam(s.key).length;
+              if (count === 0) return null;
+              return (
+                <a
+                  key={s.key}
+                  href={`#section-${s.key}`}
+                  className="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  {s.label}
+                </a>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Counselor placeholder */}
+      {getMembersByTeam('counselor').length === 0 && (
+        <div className="bg-ieee-navy/5 border-b border-slate-200">
+          <div className="mx-auto max-w-[1440px] px-4 py-4 md:px-8 lg:px-16">
+            <p className="text-sm text-slate-500 italic">
+              <span className="font-semibold text-ieee-navy">Faculty Counselor</span> — details will be added shortly.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {TEAM_SECTIONS.map((section) => (
+        <TeamSectionBlock key={section.key} section={section} />
+      ))}
+
+      {/* Join CTA */}
       <section className="bg-ieee-blue py-16 text-white md:py-20">
-        <div className="mx-auto max-w-[1440px] px-4 md:px-8 lg:px-16">
-          <h1 className="mb-3 text-4xl font-black tracking-tight md:text-5xl">
-            Chapter Leadership Team
-          </h1>
-          <p className="max-w-2xl text-lg text-white/80">
-            Meet the dedicated officers and directors who lead IEEE Student Chapter and
-            drive our mission of advancing technology for humanity.
-          </p>
-        </div>
-      </section>
-
-      {/* Executive officers */}
-      <section className="py-16 md:py-20" aria-labelledby="executives-heading">
-        <div className="mx-auto max-w-[1440px] px-4 md:px-8 lg:px-16">
-          <h2 id="executives-heading" className="mb-10 text-3xl font-black text-ieee-navy">
-            Executive officers
-          </h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {executives.map((member, i) => (
-              <MemberCard key={member.id} member={member} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Directors */}
-      <section className="bg-slate-50 py-16 md:py-20" aria-labelledby="directors-heading">
-        <div className="mx-auto max-w-[1440px] px-4 md:px-8 lg:px-16">
-          <h2 id="directors-heading" className="mb-10 text-3xl font-black text-ieee-navy">
-            Directors
-          </h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {directors.map((member, i) => (
-              <MemberCard key={member.id} member={member} index={i} />
-            ))}
-          </div>
+        <div className="mx-auto max-w-[1440px] px-4 text-center md:px-8 lg:px-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+          >
+            <h2 className="mb-3 text-3xl font-black md:text-4xl">Want to join us?</h2>
+            <p className="mx-auto mb-8 max-w-xl text-lg text-white/80">
+              We are always looking for motivated students to join our teams. Reach out and
+              become part of the IEEE Student Chapter family.
+            </p>
+            <a
+              href="/contact"
+              className="inline-block rounded-full bg-white px-8 py-3 text-sm font-bold text-ieee-blue transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              Get in touch
+            </a>
+          </motion.div>
         </div>
       </section>
     </>
