@@ -249,7 +249,10 @@ export const MEMBERS: TeamMember[] = [
     name: 'Harshada Gore',
     role: 'Team Member',
     team: 'photography',
-    // No email, LinkedIn, or photo in source data
+    email: 'harshadagore2005@gmail.com',
+    linkedin: linkedin('https://www.linkedin.com/in/harshada-gore-13760237b?utm_source=share_via&utm_content=profile&utm_medium=member_android'),
+    photoKey: 'Harshada_Gore_Photography_Member',
+
   },
 
   // ── Event Management Team ────────────────────────────────────────────────────
@@ -281,7 +284,7 @@ export const MEMBERS: TeamMember[] = [
     team: 'anchoring',
     email: 'aadeshbendre@gmail.com',
     linkedin: linkedin('https://www.linkedin.com/in/aadesh-bendre-8550a0315'),
-    photoKey: 'Aadesh_Bendre_Anchoring_Lead',
+    photoKey: 'Aadesh_Bendre_Anchoring_lead',
   },
   {
     id: 'priti-zope',
@@ -343,21 +346,23 @@ export const MEMBERS: TeamMember[] = [
     // error. Included as-is; correct when source data is verified.
     email: 'dalwalesaif@gmail.com',
     linkedin: linkedin('https://www.linkedin.com/in/dipali-wanvade-ab73212b5'),
-    photoKey: 'Dipali_Wanvade_Research_Publication_&_Funding_Member',
+    photoKey: 'Dipali_Wanvade_Research_Publication_Funding_Member',
   },
   {
     id: 'durgesh-chaudhari',
     name: 'Durgesh Chaudhari',
     role: 'Team Member',
     team: 'research',
-    // No data in source
+    email: 'durgeshyc3341@gmail.com',
+    // linkedin: linkedin('https://www.linkedin.com/in/durgesh-chaudhari-5bba25236'),
+    photoKey: 'Durgesh_Chaudhari_Research_Publication_Funding_Lead',
   },
   {
     id: 'swarali-khatale',
     name: 'Swarali Khatale',
     role: 'Team Member',
     team: 'research',
-    // No data in source
+    photoKey: 'Swarali_Khatale_Research_Publication_Funding_Member',
   },
   {
     id: 'ram-gaikwad',
