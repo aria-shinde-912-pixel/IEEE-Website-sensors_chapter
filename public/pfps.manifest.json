@@ -1,5 +1,5 @@
 {
-  "created": "2026-03-01T17:56:51.250Z",
+  "created": "2026-03-02T03:36:57.254Z",
   "note": "Flat map of { photoKey: dataURI }. Fetch /pfps.bin, decompress gzip, JSON.parse.",
   "assets": [
     {
@@ -47,9 +47,9 @@
     {
       "key": "Dr_Ankita_Tidake_Counselor",
       "outputFile": "C:\\Coding\\IEEE\\Data\\Images\\Output\\webp\\Dr_Ankita_Tidake_Counselor.webp",
-      "outputBytes": 9738,
-      "originalBytes": 12871,
-      "compressionRatio": "24.3%"
+      "outputBytes": 11436,
+      "originalBytes": 123495,
+      "compressionRatio": "90.7%"
     },
     {
       "key": "Durgesh_Chaudhari_Research_Publication_Funding_Lead",
