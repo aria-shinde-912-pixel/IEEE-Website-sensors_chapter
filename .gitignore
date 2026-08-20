@@ -82,3 +82,5 @@ public/robots.txt
 
 Docs
 Trash
+# Local Netlify folder
+.netlify

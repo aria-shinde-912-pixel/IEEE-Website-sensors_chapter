@@ -25,6 +25,11 @@ function getSegments(pathname: string) {
     blog: 'Blog',
     contact: 'Contact',
     join: 'Join IEEE',
+    'sensors-council': 'Sensors Council',
+    domains: 'Domains',
+    activities: 'Activities',
+    projects: 'Projects',
+    gallery: 'Gallery',
   };
 
   let accumulated = '';

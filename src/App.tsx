@@ -20,6 +20,19 @@ const TeamPage       = lazy(() => import('./pages/team'));
 const NotFoundPage   = lazy(() => import('./pages/not-found'));
 const ComingSoonPage = lazy(() => import('./pages/coming-soon'));
 
+// ── IEEE Sensors Council Student Chapter section (/sensors-council/*) ──────
+const ScLayout          = lazy(() => import('./components/sensors-council/SensorsCouncilLayout').then((m) => ({ default: m.SensorsCouncilLayout })));
+const ScHomePage        = lazy(() => import('./pages/sensors-council/home'));
+const ScAboutPage       = lazy(() => import('./pages/sensors-council/about'));
+const ScDomainsPage     = lazy(() => import('./pages/sensors-council/domains'));
+const ScActivitiesPage  = lazy(() => import('./pages/sensors-council/activities'));
+const ScEventsPage      = lazy(() => import('./pages/sensors-council/events'));
+const ScEventDetailPage = lazy(() => import('./pages/sensors-council/event-detail'));
+const ScProjectsPage    = lazy(() => import('./pages/sensors-council/projects'));
+const ScTeamPage        = lazy(() => import('./pages/sensors-council/team'));
+const ScGalleryPage     = lazy(() => import('./pages/sensors-council/gallery'));
+const ScContactPage     = lazy(() => import('./pages/sensors-council/contact'));
+
 function PageLoader() {
   return (
     <div
@@ -76,6 +89,21 @@ function App() {
             <Route path="/contact"     element={<ComingSoonPage />} />
             <Route path="/join"        element={<ComingSoonPage />} />
             <Route path="/coming-soon" element={<ComingSoonPage />} />
+
+            {/* IEEE Sensors Council Student Chapter */}
+            <Route path="/sensors-council" element={<ScLayout />}>
+              <Route index                    element={<ScHomePage />} />
+              <Route path="about"             element={<ScAboutPage />} />
+              <Route path="domains"           element={<ScDomainsPage />} />
+              <Route path="activities"        element={<ScActivitiesPage />} />
+              <Route path="events"            element={<ScEventsPage />} />
+              <Route path="events/:slug"      element={<ScEventDetailPage />} />
+              <Route path="projects"          element={<ScProjectsPage />} />
+              <Route path="team"              element={<ScTeamPage />} />
+              <Route path="gallery"           element={<ScGalleryPage />} />
+              <Route path="contact"           element={<ScContactPage />} />
+            </Route>
+
             <Route path="*"            element={<NotFoundPage />} />
           </Route>
         </Routes>
