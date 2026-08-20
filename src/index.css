@@ -292,6 +292,18 @@ body {
   --font-sans:    'Open Sans', Calibri, system-ui, -apple-system, sans-serif;
   --font-display: 'Lexend', 'Open Sans', sans-serif;
   --font-mono:    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ─── IEEE Sensors Council — Scoped Chapter Tokens ───────────────────────────
+   * These map to CSS custom properties that are ONLY defined inside `.sc-scope`
+   * (see bottom of file). Outside that wrapper the underlying variables are
+   * unset, so these utilities have no effect anywhere else on the site.
+   */
+  --color-sc-green:        var(--sc-green);
+  --color-sc-green-light:  var(--sc-green-light);
+  --color-sc-green-dark:   var(--sc-green-dark);
+  --color-sc-navy:         var(--sc-navy);
+  --color-sc-surface:      var(--sc-surface);
+  --color-sc-border:       var(--sc-border);
 }
 
 /* ─── Base Layer ─────────────────────────────────────────────────────────────── */
@@ -344,5 +356,53 @@ body {
 
   .ieee-gradient-warm {
     background: linear-gradient(135deg, var(--ieee-orange) 0%, var(--ieee-yellow) 100%);
+  }
+}
+
+/* ─── IEEE Sensors Council — Scoped Chapter Identity ─────────────────────────
+ * Applied only within `.sc-scope`, which wraps every /sensors-council/* route
+ * via SensorsCouncilLayout. Does not modify any global :root / .dark token
+ * used by the rest of the site — the Student Branch pages are unaffected.
+ */
+.sc-scope {
+  --sc-green: #0B6B4F;
+  --sc-green-light: #17A673;
+  --sc-green-dark: #063D2E;
+  --sc-navy: var(--ieee-navy);
+  --sc-surface: #F6FAF8;
+  --sc-border: #DEE9E3;
+  --sc-grid-line: rgba(11, 107, 79, 0.09);
+
+  scroll-behavior: smooth;
+}
+
+.sc-scope .sc-gradient-hero {
+  background: linear-gradient(160deg, var(--sc-navy) 0%, #063a56 45%, var(--sc-green-dark) 100%);
+}
+
+.sc-scope .sc-gradient-accent {
+  background: linear-gradient(135deg, var(--sc-green) 0%, var(--ieee-blue) 100%);
+}
+
+.sc-scope .sc-grid-pattern {
+  background-image:
+    linear-gradient(var(--sc-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sc-grid-line) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.sc-scope .sc-logo-plate {
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-scope .sc-anim,
+  .sc-scope .sc-anim * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

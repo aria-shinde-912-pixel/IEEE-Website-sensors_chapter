@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { to: '/team', label: 'Team' },
   { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
+  { to: '/sensors-council', label: 'Sensors Council' },
 ];
 
 // IEEE Site Header
